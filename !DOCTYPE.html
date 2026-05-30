@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중2 영어 문장 조립 마스터 20제</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --primary: #3f51b5;
+            --secondary: #009688;
+            --text: #2c3e50;
+            --accent: #e91e63;
+        }
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .intro {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .stage-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            background: var(--primary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .quiz-item {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .q-header {
+            font-size: 13px;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .guide-text {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: #eef2fa;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+        }
+        .assembly-label {
+            font-size: 12px;
+            color: #78909c;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .assembly-zone {
+            min-height: 50px;
+            border: 2px dashed #b0bec5;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .pool-zone {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .word-chip {
+            padding: 8px 14px;
+            background: #ffffff;
+            border: 2px solid #cfd8dc;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            user-select: none;
+            transition: all 0.2s;
+        }
+        .word-chip:hover {
+            border-color: var(--primary);
+            background: #f5f5f5;
+        }
+        .word-chip.selected {
+            background: #e0e0e0;
+            color: #9e9e9e;
+            border-color: #e0e0e0;
+            cursor: default;
+        }
+        .feedback {
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        .feedback.wrong {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        .action-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .check-btn {
+            background: var(--primary);
+            color: white;
+        }
+        .reset-btn {
+            background: #78909c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>교과서 문장 조립하기 🧩</h1>
+    <div class="intro">아래 단어 블록을 한글 뜻에 맞는 순서대로 골라 문장을 완성하세요.</div>
+
+    <div class="stage-title">1단계: 의미 덩어리(청크) 조립 미션</div>
+
+    <div class="quiz-item" id="q1">
+        <div class="q-header">문제 01</div>
+        <div class="guide-text">뜻: '그 날씨 예보'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">forecast</button>
+            <button class="word-chip" onclick="clickWord(this)">the</button>
+            <button class="word-chip" onclick="clickWord(this)">weather</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['the', 'weather', 'forecast'], '명사 앞에는 명사의 범위를 정해주는 정관사 the가 먼저 위치합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+        <div class="q-header">문제 02</div>
+        <div class="guide-text">뜻: '서울에서 최고의 피자'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">in Seoul</button>
+            <button class="word-chip" onclick="clickWord(this)">the best pizza</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['the best pizza', 'in Seoul'], '핵심 대상(the best pizza)이 앞에 오고, 수식하는 장소(in Seoul)가 뒤에 붙습니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+        <div class="q-header">문제 03</div>
+        <div class="guide-text">뜻: '지난주에'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">week</button>
+            <button class="word-chip" onclick="clickWord(this)">last</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['last', 'week'], '시간을 지칭할 때는 과거를 뜻하는 형용사 형용어 last가 명사 앞에 옵니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q4">
+        <div class="q-header">문제 04</div>
+        <div class="guide-text">뜻: '똑같은 것'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">same</button>
+            <button class="word-chip" onclick="clickWord(this)">thing</button>
+            <button class="word-chip" onclick="clickWord(this)">the</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['the', 'same', 'thing'], 'same 단어 앞에는 관사 the가 언제나 세트로 결합합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q5">
+        <div class="q-header">문제 05</div>
+        <div class="guide-text">뜻: '그들의 스타 플레이어'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">star</button>
+            <button class="word-chip" onclick="clickWord(this)">their</button>
+            <button class="word-chip" onclick="clickWord(this)">player</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['their', 'star', 'player'], '누구의 것인지 나타내는 소유격(their)이 수식 구조의 맨 앞을 차지합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q6">
+        <div class="q-header">문제 06</div>
+        <div class="guide-text">뜻: '여기서부터 겨우 1km'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">1 km</button>
+            <button class="word-chip" onclick="clickWord(this)">from here</button>
+            <button class="word-chip" onclick="clickWord(this)">only</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['only', '1 km', 'from here'], '한정하는 부사(only)가 수치 앞에 오고, 기준점(from here)은 맨 뒤로 갑니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q7">
+        <div class="q-header">문제 07</div>
+        <div class="guide-text">뜻: '이번 주 토요일'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">Saturday</button>
+            <button class="word-chip" onclick="clickWord(this)">this</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['this', 'Saturday'], '특정 시점 요일을 지시하는 형용사 지시어 this가 요일명 앞에 위치합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+
+    <div class="stage-title">2단계: 핵심 표현 및 의문문 뼈대 세우기</div>
+
+    <div class="quiz-item" id="q8">
+        <div class="q-header">문제 08</div>
+        <div class="guide-text">뜻: '너 진짜 확실해?'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">you</button>
+            <button class="word-chip" onclick="clickWord(this)">Are</button>
+            <button class="word-chip" onclick="clickWord(this)">sure?</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['Are', 'you', 'sure?'], '형용사 상태를 물어보는 be동사 의문문 어순은 [Be동사 + 주어 + 형용사]입니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q9">
+        <div class="q-header">문제 09</div>
+        <div class="guide-text">뜻: '내일 날씨가 어떨까?'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">be like</button>
+            <button class="word-chip" onclick="clickWord(this)">the weather</button>
+            <button class="word-chip" onclick="clickWord(this)">tomorrow?</button>
+            <button class="word-chip" onclick="clickWord(this)">What will</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['What will', 'the weather', 'be like', 'tomorrow?'], '날씨 상태 질문은 [What will + 주어 + be like ~?] 틀을 유지합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q10">
+        <div class="q-header">문제 10</div>
+        <div class="guide-text">뜻: '비가 많이 올 예정이야.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">rain</button>
+            <button class="word-chip" onclick="clickWord(this)">It's going to</button>
+            <button class="word-chip" onclick="clickWord(this)">a lot.</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['It\'s going to', 'rain', 'a lot.'], '미래 예측 서술 구조인 [It\'s going to + 동사원형 + 수식어] 어순입니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q11">
+        <div class="q-header">문제 11</div>
+        <div class="guide-text">뜻: '네가 가장 좋아하는 피자 가게가 어디니?'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">pizza place?</button>
+            <button class="word-chip" onclick="clickWord(this)">What's your</button>
+            <button class="word-chip" onclick="clickWord(this)">favorite</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['What\'s your', 'favorite', 'pizza place?'], '선호 대상 질문 패턴 [What\'s your favorite + 핵심 명사] 구문입니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q12">
+        <div class="q-header">문제 12</div>
+        <div class="guide-text">뜻: '오늘 어떤 팀이 이길까?'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">will win</button>
+            <button class="word-chip" onclick="clickWord(this)">Which team</button>
+            <button class="word-chip" onclick="clickWord(this)">today?</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['Which team', 'will win', 'today?'], '의문 한정 구문 [Which + 명사]가 주어 자리를 맡아 문두에 옵니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q13">
+        <div class="q-header">문제 13</div>
+        <div class="guide-text">뜻: '나는 영화 한 편을 보고 싶어.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">to see</button>
+            <button class="word-chip" onclick="clickWord(this)">I want</button>
+            <button class="word-chip" onclick="clickWord(this)">a movie.</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['I want', 'to see', 'a movie.'], '의도 표현 구문 [want + to부정사구] 형태로 결합해야 목적성이 성립됩니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q14">
+        <div class="q-header">문제 14</div>
+        <div class="guide-text">뜻: '당장 출발하자.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">right away.</button>
+            <button class="word-chip" onclick="clickWord(this)">Let's leave</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['Let\'s leave', 'right away.'], '행동 제안 뼈대 [Let\'s + 동사원형] 구조 뒤에 수식용 부사가 위치합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+
+    <div class="stage-title">3단계: 전체 서술형 통문장 마스터</div>
+
+    <div class="quiz-item" id="q15">
+        <div class="q-header">문제 15</div>
+        <div class="guide-text">뜻: '그것은 벌써 6시야.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">already</button>
+            <button class="word-chip" onclick="clickWord(this)">It's</button>
+            <button class="word-chip" onclick="clickWord(this)">6.</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['It\'s', 'already', '6.'], '시간 비인칭 주어인 It\'s가 나오고 시점 수식어, 숫자가 나열됩니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q16">
+        <div class="q-header">문제 16</div>
+        <div class="guide-text">뜻: '그것들은 전부 공짜야.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">free.</button>
+            <button class="word-chip" onclick="clickWord(this)">They're</button>
+            <button class="word-chip" onclick="clickWord(this)">all</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['They\'re', 'all', 'free.'], '대명사 주어부동사(They\'re) 뒤에 강조 범위 한정사 all과 보어 형용사가 붙습니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q17">
+        <div class="q-header">문제 17</div>
+        <div class="guide-text">뜻: '나는 그것을 포스터에서 봤어.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">on the poster.</button>
+            <button class="word-chip" onclick="clickWord(this)">I saw it</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['I saw it', 'on the poster.'], '주어+동사+목적어 핵심절(I saw it) 뒤에 부사 격인 전치사구가 결합합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q18">
+        <div class="q-header">문제 18</div>
+        <div class="guide-text">뜻: '너는 4월 21일을 의미하는 거지?'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">April 21?</button>
+            <button class="word-chip" onclick="clickWord(this)">You mean</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['You mean', 'April 21?'], '상대 진술 재확인용 생활 표현 구문 형태 어순 배치입니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q19">
+        <div class="q-header">문제 19</div>
+        <div class="guide-text">뜻: '나는 드론 교실에 가장 가고 싶어.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">to the drone-flying class</button>
+            <button class="word-chip" onclick="clickWord(this)">the most.</button>
+            <button class="word-chip" onclick="clickWord(this)">I want to go</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['I want to go', 'to the drone-flying class', 'the most.'], '술어 구문부 뒤에 목표 방향 부사구와 정도 부사구가 연속해 결합합니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+    <div class="quiz-item" id="q20">
+        <div class="q-header">문제 20</div>
+        <div class="guide-text">뜻: '두 클래스에 모두 가자.'</div>
+        <div class="assembly-label">내가 선택한 순서:</div>
+        <div class="assembly-zone"></div>
+        <div class="pool-zone">
+            <button class="word-chip" onclick="clickWord(this)">to both classes.</button>
+            <button class="word-chip" onclick="clickWord(this)">Let's go</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="action-box">
+            <button class="btn check-btn" onclick="checkAns(this, ['Let\'s go', 'to both classes.'], '권유 뼈대문 뒤에 방향을 명시하는 전치사 한정구 수식어가 옵니다.')">정답 확인 ✔️</button>
+            <button class="btn reset-btn" onclick="resetQ(this)">다시 정렬 🔄</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // 단어 칩 클릭 핸들러
+    function clickWord(chip) {
+        if (chip.classList.contains('selected')) return;
+
+        const parentItem = chip.closest('.quiz-item');
+        const assemblyZone = parentItem.querySelector('.assembly-zone');
+
+        // 상태 전환 및 조립 영역 이동 복사
+        chip.classList.add('selected');
+        
+        const newBlock = document.createElement('span');
+        newBlock.className = 'word-chip';
+        newBlock.innerText = chip.innerText;
+        // 동적 연계 삭제를 위한 바인딩 데이터 저장
+        newBlock.dataset.originId = chip.innerText;
+        
+        assemblyZone.appendChild(newBlock);
+    }
+
+    // 초기화 기능 복구
+    function resetQ(btn) {
+        const parentItem = btn.closest('.quiz-item');
+        parentItem.querySelector('.assembly-zone').innerHTML = '';
+        
+        const chips = parentItem.querySelectorAll('.pool-zone .word-chip');
+        chips.forEach(c => c.classList.remove('selected'));
+        
+        const fb = parentItem.querySelector('.feedback');
+        fb.style.display = 'none';
+    }
+
+    // 채점 판단 엔진
+    function checkAns(btn, correctArr, rationale) {
+        const parentItem = btn.closest('.quiz-item');
+        const selectBlocks = parentItem.querySelectorAll('.assembly-zone .word-chip');
+        const fb = parentItem.querySelector('.feedback');
+
+        if (selectBlocks.length !== correctArr.length) {
+            alert('주어진 단어 블록을 모두 조립해 주세요.');
+            return;
+        }
+
+        const userArr = Array.from(selectBlocks).map(b => b.innerText);
+        const isCorrect = JSON.stringify(userArr) === JSON.stringify(correctArr);
+
+        if (isCorrect) {
+            fb.className = "feedback correct";
+            fb.innerHTML = `⭕ 정답입니다!<br><span style="font-weight:normal; font-size:13px; color:#555;">${rationale}</span>`;
+        } else {
+            fb.className = "feedback wrong";
+            fb.innerHTML = `❌ 어순 오류!<br>올바른 순서: <b>${correctArr.join(' ')}</b><br><span style="font-weight:normal; font-size:13px; color:#555;">${rationale}</span>`;
+        }
+        fb.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
